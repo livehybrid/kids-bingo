@@ -1,0 +1,428 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+  min-height: 100vh;
+}
+#root {
+  min-height: 100vh;
+}
+
+:root {
+  --bg: #1a1a2e;
+  --surface: #16213e;
+  --accent: #0f3460;
+  --primary: #e94560;
+  --text: #eee;
+  --muted: #a0a0a0;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  background: var(--primary);
+  color: white;
+}
+button:hover {
+  filter: brightness(1.1);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+input {
+  font: inherit;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.lobby {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+  padding: 2rem;
+}
+.lobby h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+.lobby-section {
+  background: var(--surface);
+  padding: 1.5rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+}
+.lobby-section h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+.lobby-section label {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.lobby-section input,
+.lobby-section select {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+.lobby-section button {
+  width: 100%;
+  padding: 0.75rem;
+}
+
+.host-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: var(--surface);
+  border-radius: 12px;
+}
+.host-bar .room-code {
+  font-size: 1.5rem;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+}
+.host-bar .copy-btn {
+  background: var(--accent);
+}
+
+.draw-area {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+.current-draw {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 140px;
+}
+.current-draw img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: var(--bg);
+}
+.current-draw .name {
+  font-weight: 600;
+}
+.drawn-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.drawn-list .chip {
+  padding: 0.25rem 0.5rem;
+  background: var(--accent);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.players-list {
+  margin-top: 1.5rem;
+}
+.players-list h3 {
+  margin: 0 0 0.75rem;
+}
+.player-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--accent);
+  gap: 0.75rem;
+}
+.player-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.player-row-stats {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.player-row button {
+  background: var(--accent);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  max-width: 480px;
+  margin: 0 auto 3rem;
+}
+.card-grid.card-grid-cols-5 {
+  grid-template-columns: repeat(5, 1fr);
+  max-width: 520px;
+}
+.card-cell {
+  aspect-ratio: 1;
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+.card-cell.marked {
+  border-color: var(--primary);
+  background: rgba(233, 69, 96, 0.2);
+}
+.card-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.card-cell .name {
+  font-size: 0.7rem;
+  text-align: center;
+  margin-top: 0.25rem;
+  line-height: 1.2;
+}
+
+.bingo-section {
+  margin-top: 0.5rem;
+  text-align: center;
+}
+.bingo-btn {
+  padding: 1rem 2rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.winner-banner {
+  background: linear-gradient(135deg, var(--primary), #c73e54);
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  padding: 1rem;
+}
+.modal {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 1.5rem;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: auto;
+}
+.modal h3 {
+  margin: 0 0 1rem;
+}
+.modal .close-btn {
+  margin-top: 1rem;
+  background: var(--accent);
+}
+
+.error-msg {
+  color: #f88;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.link-share {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.link-share input {
+  flex: 1;
+  font-size: 0.85rem;
+}
+
+/* Draw reveal: full-screen flip card */
+.draw-reveal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  padding: 1rem;
+}
+.draw-reveal-container {
+  width: min(85vmin, 400px);
+  aspect-ratio: 1;
+  perspective: 1200px;
+}
+.draw-reveal-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease-in-out;
+}
+.draw-reveal-card.flipped {
+  transform: rotateY(180deg);
+}
+.draw-reveal-card-inner {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+/* Back face: visible at 0deg; pre-rotated front faces away so we see back first */
+.draw-reveal-card-inner.front {
+  transform: rotateY(180deg);
+}
+.draw-reveal-card-inner.back {
+  background: linear-gradient(135deg, var(--accent) 0%, #0a2a4a 100%);
+  border: 3px solid rgba(255, 255, 255, 0.2);
+}
+.draw-reveal-card-back-pattern {
+  width: 70%;
+  height: 70%;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 8px,
+    rgba(255, 255, 255, 0.06) 8px,
+    rgba(255, 255, 255, 0.06) 10px
+  );
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+.draw-reveal-card-back-text {
+  font-size: clamp(1.25rem, 4vmin, 1.75rem);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.draw-reveal-card-inner.front img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.draw-reveal-emoji {
+  font-size: 4rem;
+}
+.draw-reveal-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+}
+
+/* Player view: scrollable on mobile so full grid is visible */
+.player-view-app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 0.75rem 1rem;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.player-view-app .player-view-header {
+  flex-shrink: 0;
+}
+.player-view-app .player-view-deck {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.player-view-app .card-grid-wrap {
+  width: 100%;
+  min-width: min(100%, 320px);
+  max-width: min(95vmin, 520px);
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 1rem;
+}
+.player-view-app .card-grid {
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+}
+.player-view-app .card-grid.card-grid-cols-5 {
+  /* On narrow screens allow grid to shrink with min cell size so it stays usable or scrolls */
+  grid-template-columns: repeat(5, minmax(56px, 1fr));
+}
+.player-view-app .card-cell {
+  min-height: 0;
+  min-width: 0;
+  aspect-ratio: 1;
+}
+.player-view-app .bingo-section {
+  flex-shrink: 0;
+  padding-bottom: 0.5rem;
+}
+
+/* Card cell clickable when draw allows */
+.card-cell.clickable {
+  cursor: pointer;
+}
+.card-cell.clickable:hover {
+  filter: brightness(1.1);
+}
+.card-cell.clickable:not(.marked) {
+  border: 2px dashed var(--muted);
+}
